@@ -829,7 +829,7 @@
       const { data, error } = await supabaseClient
         .from('wishlist')
         .select('*')
-        .order('id', { ascending: true });
+        .order('ID', { ascending: true });
 
       if (error) {
         console.error('Ошибка загрузки wishlist:', error);
@@ -846,7 +846,7 @@
       const { error } = await supabaseClient
         .from('wishlist')
         .update({ done: nextDone })
-        .eq('id', wish.id);
+        .eq('ID', wish.ID);
 
       if (error) {
         console.error(error);
@@ -862,7 +862,7 @@
       const { error } = await supabaseClient
         .from('wishlist')
         .delete()
-        .eq('id', wish.id);
+        .eq('ID', wish.ID);
 
       if (error) {
         console.error(error);
@@ -870,7 +870,7 @@
         return;
       }
 
-      wishes = wishes.filter((w) => w.id !== wish.id);
+      wishes = wishes.filter((w) => w.ID !== wish.ID);
       renderWishes();
     }
 
